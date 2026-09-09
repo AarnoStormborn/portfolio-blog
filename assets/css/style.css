@@ -1101,6 +1101,14 @@ body[data-theme='dark'] .hljs-type {
     z-index: 1;
 }
 
+/* Only the most recent (first) card gets a filled dot;
+   the rest get a same-color outlined dot. The bg-primary fill
+   masks the timeline line showing through the hollow circle. */
+.work-timeline > .work-card:not(:first-child) .work-card-dot {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--accent-primary);
+}
+
 .work-card-content {
     background-color: var(--bg-primary);
     border: 1px solid var(--border-color);
