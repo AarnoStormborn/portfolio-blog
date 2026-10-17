@@ -1,4 +1,4 @@
-# www.hxrsh.tech
+# hxrsh.xyz
 
 Portfolio and blog for Harsh Singh. Hand-written HTML, a purple design system in
 `assets/css/style.css`, and blog posts pre-rendered to static pages by a small

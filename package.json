@@ -2,7 +2,7 @@
   "name": "portfolio-blog",
   "version": "2.0.0",
   "private": true,
-  "description": "Static portfolio + blog for www.hxrsh.tech. Hand-written HTML, pre-rendered blog posts.",
+  "description": "Static portfolio + blog for hxrsh.xyz. Hand-written HTML, pre-rendered blog posts.",
   "scripts": {
     "images": "python3 scripts/optimize-images.py",
     "build": "node scripts/build.js",

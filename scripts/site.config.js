@@ -14,7 +14,7 @@ module.exports = {
 
   site: {
     // No trailing slash. Used for canonical + og:url, which must be absolute.
-    url: "https://www.hxrsh.tech",
+    url: "https://hxrsh.xyz",
     name: "Harsh Singh",
     title: "Harsh Singh — AI Engineer",
     description:
