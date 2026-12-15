@@ -15,13 +15,22 @@
     box-shadow: 0 5px 16px rgba(37, 25, 59, .04);
 }
 
+/* Slots toggled by projects-rotate.js. The three slides share one grid cell so
+   the card keeps the tallest slide's height and rotating never shifts the page;
+   inactive ones are visibility:hidden, which also takes them out of the tab
+   order. `hidden` (minis) has to beat the display rules further down. */
+#projects .project-feature.is-off { visibility: hidden; pointer-events: none; }
+#projects .project-mini[hidden] { display: none; }
+
 #projects picture { display: block; overflow: hidden; background: var(--bg-subtle); }
 #projects img { display: block; width: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
 
-/* Featured card */
+/* Featured card: the wrapper is the grid item, the slides overlap inside it. */
+#projects .project-feature-slides { display: grid; grid-column: span 8; }
+
 #projects .project-feature {
     display: grid;
-    grid-column: span 8;
+    grid-area: 1 / 1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     overflow: hidden;
     border-color: rgba(29, 18, 41, .9);
@@ -39,7 +48,7 @@ body[data-theme='dark'] #projects .project-feature { border-color: rgba(255, 255
 #projects .project-feature h3 { margin: 0; color: #fff; font-size: 1.45rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; }
 #projects .project-feature p { margin: 0; color: rgba(255, 255, 255, .74); font-size: .84rem; line-height: 1.6; }
 #projects .project-feature .tech-badge { border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .1); color: #fff; }
-#projects .project-feature .btn { border-color: rgba(255, 255, 255, .38); color: #fff; }
+#projects .project-feature .btn { padding: 4px 10px; border-radius: 7px; font-size: .72rem; border-color: rgba(255, 255, 255, .38); color: #fff; }
 #projects .project-feature .btn:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .6); color: #fff; }
 
 /* Two highlight minis stacked beside the feature */
@@ -77,7 +86,7 @@ body[data-theme='dark'] #projects .project-feature { border-color: rgba(255, 255
 #projects .project-card h4 { margin: 0; color: var(--text-dark); font-size: .95rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
 #projects .project-card p { margin: 0; color: var(--text-muted) !important; font-size: .78rem; line-height: 1.5; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 3px 4px; margin-top: 2px; }
-#projects .project-card .btn { margin-top: auto; padding: 6px 10px; border-radius: 7px; font-size: .72rem; }
+#projects .project-card .btn { margin-top: auto; padding: 4px 10px; border-radius: 7px; font-size: .72rem; }
 #projects .tech-badge { margin: 2px 3px 2px 0; padding: 3px 8px; font-size: .67rem; }
 
 /* Remaining cards (revealed by the toggle; hidden only once JS collapses them) */
@@ -100,7 +109,7 @@ body[data-theme='dark'] #projects .project-feature { border-color: rgba(255, 255
 .project-toggle:hover { background: var(--accent-soft); box-shadow: var(--shadow-sm); }
 
 @media (max-width: 980px) {
-    #projects .project-feature,
+    #projects .project-feature-slides,
     #projects .project-stack { grid-column: span 12; }
     #projects .project-card,
     #projects .project-more .project-card { grid-column: span 6; }

@@ -270,6 +270,9 @@ function postPage(ctx) {
     ...(ctx.cover ? { image: absolute(ogImage) } : {}),
   };
 
+  // t.text comes from the already-rendered heading HTML (tags stripped, entities
+  // intact), so it is escaped exactly once already — escaping it again turned
+  // "Linear Algebra & Calculus" into "Linear Algebra &amp; Calculus".
   const toc = ctx.toc && ctx.toc.length
     ? `                <nav class="post-toc mb-4" aria-label="Table of contents">
                     <h2 class="post-toc-title">Contents</h2>
@@ -277,7 +280,7 @@ function postPage(ctx) {
 ${ctx.toc
   .map(
     (t) =>
-      `                        <li class="toc-depth-${t.depth}"><a href="#${attr(t.id)}">${esc(t.text)}</a></li>`
+      `                        <li class="toc-depth-${t.depth}"><a href="#${attr(t.id)}">${t.text}</a></li>`
   )
   .join("\n")}
                     </ol>

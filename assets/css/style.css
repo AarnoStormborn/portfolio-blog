@@ -764,6 +764,10 @@ body[data-theme='dark'] .post-card {
     font-size: 1.0625rem;
     line-height: 1.75;
     color: var(--text-body);
+    /* Bare URLs (a YouTube playlist link in the AI-roadmap post, for one) are
+       one long unbreakable token and push the article wider than a phone
+       viewport. Inherited, so it covers links and inline code too. */
+    overflow-wrap: break-word;
 }
 
 .post-body > *,

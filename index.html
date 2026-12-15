@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/projects.css">
     <link rel="stylesheet" href="assets/css/contact.css">
+    <link rel="stylesheet" href="assets/css/home-blog.css">
     <!-- GoatCounter: cookieless analytics. Counter code lives in
          scripts/site.config.js under analytics.code. -->
     <script data-goatcounter="https://aarnostormborn.goatcounter.com/count" async
@@ -465,12 +466,75 @@
             </div>
         </section>
 
+        <section id="writing" class="py-5" data-reveal>
+            <h2 class="text-center display-5 fw-bold mb-3">Blog</h2>
+            <p class="text-center text-secondary mb-4">Thoughts on AI, tech, universe and everything in between.</p>
+            <div class="home-writing-grid">
+                <!-- home-writing:start -->
+                <a class="home-writing-card" href="blogs/holy-trinity-pi-herdr-opencode/">
+                    <picture>
+                        <source type="image/webp" srcset="blogs/holy-trinity-pi-herdr-opencode/cover.webp">
+                        <img src="blogs/holy-trinity-pi-herdr-opencode/cover.png" alt="" width="1600" height="640" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="home-writing-body">
+                        <p class="home-writing-meta">
+                            <time datetime="2026-08-16">16 August 2026</time>
+                            <span aria-hidden="true">·</span>
+                            <span>9 min read</span>
+                        </p>
+                        <h3 class="home-writing-title">The Holy Trinity - pi, herdr and opencode go</h3>
+                        <p class="home-writing-summary">My current AI coding setup — Pi as the harness, Opencode Go for LLM access, and Herdr for orchestration and handoffs. The why, the how, and what has and hasn't worked.</p>
+                        <span class="home-writing-cta">Read post <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+                <a class="home-writing-card" href="blogs/event-driven-future-of-ai/">
+                    <picture>
+                        <source type="image/webp" srcset="blogs/event-driven-future-of-ai/cover.webp">
+                        <img src="blogs/event-driven-future-of-ai/cover.png" alt="" width="1600" height="640" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="home-writing-body">
+                        <p class="home-writing-meta">
+                            <time datetime="2026-07-27">27 July 2026</time>
+                            <span aria-hidden="true">·</span>
+                            <span>12 min read</span>
+                        </p>
+                        <h3 class="home-writing-title">The event driven future of AI</h3>
+                        <p class="home-writing-summary">The agent is a consumer, not an endpoint. Why long-running AI work breaks the request/response shape and belongs on an event log.</p>
+                        <span class="home-writing-cta">Read post <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+                <a class="home-writing-card" href="blogs/ai-roadmap-is-not-a-roadmap/">
+                    <picture>
+                        <source type="image/webp" srcset="blogs/ai-roadmap-is-not-a-roadmap/cover.webp">
+                        <img src="blogs/ai-roadmap-is-not-a-roadmap/cover.jpg" alt="" width="1200" height="480" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="home-writing-body">
+                        <p class="home-writing-meta">
+                            <time datetime="2026-07-01">1 July 2026</time>
+                            <span aria-hidden="true">·</span>
+                            <span>11 min read</span>
+                        </p>
+                        <h3 class="home-writing-title">The AI roadmap is NOT a roadmap</h3>
+                        <p class="home-writing-summary">There is no roadmap into AI/ML; only a solution space built on prerequisites, exploration, and building badly until you get curious.</p>
+                        <span class="home-writing-cta">Read post <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+                <!-- home-writing:end -->
+            </div>
+            <div class="home-writing-foot">
+                <a class="home-writing-more" href="blog.html">See More <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
         <section id="projects" class="py-5" data-reveal>
             <h2 class="text-center display-5 fw-bold mb-4">Projects</h2>
 
             <div class="project-bento" id="project-bento">
-                <!-- Feature: aeroflow -->
-                <article class="project-feature">
+                <!-- Rotating spotlight: aeroflow, project-aiden, FlickFindr. One is
+                     the featured card, the other two sit in the stack beside it.
+                     projects-rotate.js cycles them every 5s; without JS the
+                     markup's default state (aeroflow featured) is what shows. -->
+                <div class="project-feature-slides">
+                <article class="project-feature" data-rotate-project="aeroflow">
                     <picture>
                         <source type="image/webp" srcset="assets/images/projects/aeroflow.webp">
                         <img src="assets/images/projects/aeroflow.jpg"
@@ -479,15 +543,13 @@
                     </picture>
                     <div class="project-feature-body">
                         <p class="project-eyebrow">FEATURED · DATA ENGINEERING</p>
-                        <h3>aeroflow — flight traffic forecasting</h3>
-                        <p>End-to-end flight traffic analysis and forecasting. Microservices ingest live flight data
-                            from the OpenSky API into S3, engineer features, and train models on a schedule tracked in
-                            MLflow.</p>
+                        <h3>aeroflow</h3>
+                        <p>End-to-end flight traffic analysis and forecasting: OpenSky ingestion into S3, feature
+                            pipelines and scheduled MLflow training.</p>
                         <div class="project-tags">
                             <span class="tech-badge">Python</span>
                             <span class="tech-badge">Polars</span>
                             <span class="tech-badge">MLflow</span>
-                            <span class="tech-badge">Docker</span>
                         </div>
                         <a href="https://github.com/AarnoStormborn/aeroflow"
                             class="btn btn-sm btn-outline-primary" target="_blank"
@@ -496,9 +558,75 @@
                     </div>
                 </article>
 
+                <article class="project-feature is-off" data-rotate-project="aiden">
+                    <picture>
+                        <source type="image/webp" srcset="assets/images/projects/aiden.webp">
+                        <img src="assets/images/projects/aiden.jpg"
+                            alt="Developer typing on a laptop showing a code editor"
+                            width="1000" height="562" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="project-feature-body">
+                        <p class="project-eyebrow">FEATURED · AGENT HARNESS</p>
+                        <h3>project-aiden</h3>
+                        <p>Learning-oriented agentic harness for coding and research: 42 model providers, a streaming
+                            TUI, guarded write tools and evals.</p>
+                        <div class="project-tags">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">TUI</span>
+                            <span class="tech-badge">Evals</span>
+                        </div>
+                        <a href="https://github.com/AarnoStormborn/project-aiden"
+                            class="btn btn-sm btn-outline-primary" target="_blank"
+                            rel="noopener noreferrer">View Project<span class="visually-hidden">: project-aiden on
+                            GitHub</span></a>
+                    </div>
+                </article>
+
+                <article class="project-feature is-off" data-rotate-project="flickfindr">
+                    <picture>
+                        <source type="image/webp" srcset="assets/images/projects/flickfindr.webp">
+                        <img src="assets/images/projects/flickfindr.jpg"
+                            alt="Rows of red cinema seats in a darkened theatre"
+                            width="1000" height="562" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="project-feature-body">
+                        <p class="project-eyebrow">FEATURED · AI SEARCH</p>
+                        <h3>FlickFindr</h3>
+                        <p>Movie discovery with structural, semantic and hybrid search over a catalogue, an agent
+                            query parser and a chat concierge.</p>
+                        <div class="project-tags">
+                            <span class="tech-badge">TypeScript</span>
+                            <span class="tech-badge">Fastify</span>
+                            <span class="tech-badge">pgvector</span>
+                        </div>
+                        <a href="https://github.com/AarnoStormborn/FlickFindr"
+                            class="btn btn-sm btn-outline-primary" target="_blank"
+                            rel="noopener noreferrer">View Project<span class="visually-hidden">: FlickFindr on
+                            GitHub</span></a>
+                    </div>
+                </article>
+                </div>
+
                 <div class="project-stack">
+                    <!-- Highlight: aeroflow (shown whenever it is not the featured card) -->
+                    <a class="project-mini" data-rotate-project="aeroflow"
+                        href="https://github.com/AarnoStormborn/aeroflow" target="_blank"
+                        rel="noopener noreferrer" hidden>
+                        <picture>
+                            <source type="image/webp" srcset="assets/images/projects/aeroflow.webp">
+                            <img src="assets/images/projects/aeroflow.jpg"
+                                alt="Passenger jet on final approach over a runway with mountains behind"
+                                width="1000" height="750" loading="lazy" decoding="async">
+                        </picture>
+                        <div class="project-mini-body">
+                            <h4>aeroflow</h4>
+                            <p>Flight traffic analysis and forecasting: OpenSky ingestion, feature pipelines and
+                                scheduled MLflow training.</p>
+                        </div>
+                    </a>
                     <!-- Highlight: project-aiden -->
-                    <a class="project-mini" href="https://github.com/AarnoStormborn/project-aiden" target="_blank"
+                    <a class="project-mini" data-rotate-project="aiden"
+                        href="https://github.com/AarnoStormborn/project-aiden" target="_blank"
                         rel="noopener noreferrer">
                         <picture>
                             <source type="image/webp" srcset="assets/images/projects/aiden.webp">
@@ -513,7 +641,8 @@
                         </div>
                     </a>
                     <!-- Highlight: FlickFindr -->
-                    <a class="project-mini" href="https://github.com/AarnoStormborn/FlickFindr" target="_blank"
+                    <a class="project-mini" data-rotate-project="flickfindr"
+                        href="https://github.com/AarnoStormborn/FlickFindr" target="_blank"
                         rel="noopener noreferrer">
                         <picture>
                             <source type="image/webp" srcset="assets/images/projects/flickfindr.webp">
@@ -592,7 +721,6 @@
                         <div class="project-tags">
                             <span class="tech-badge">Python</span>
                             <span class="tech-badge">TensorFlow</span>
-                            <span class="tech-badge">Keras</span>
                             <span class="tech-badge">OpenCV</span>
                         </div>
                         <a href="https://github.com/AarnoStormborn/GenerativeAdversarialNetwork"
@@ -764,6 +892,7 @@
     <!-- Theme Toggle Script -->
     <script src="assets/js/theme.js"></script>
     <script src="assets/js/projects-toggle.js" defer></script>
+    <script src="assets/js/projects-rotate.js" defer></script>
 </body>
 
 </html>

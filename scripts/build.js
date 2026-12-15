@@ -459,6 +459,88 @@ function writeManifest(posts) {
   return out;
 }
 
+// ---- home page: latest posts ---------------------------------------------
+
+const HOME_WRITING = {
+  file: "index.html",
+  start: "<!-- home-writing:start -->",
+  end: "<!-- home-writing:end -->",
+  count: 3,
+};
+
+/**
+ * Render the "latest posts" cards that sit inside index.html.
+ *
+ * The home page is hand-written, so only the region between the markers is
+ * regenerated and the rest of the file stays owned by whoever edited it. The
+ * alternative — listing posts from posts.json in the browser — is the exact
+ * crawlability problem the pre-rendered post pages exist to fix, so the cards
+ * are baked in at build time and the home page stays honest with no script.
+ */
+function homeWritingCards(posts, dims) {
+  const root = "                "; // matches the indentation of the markers
+  const pad = (n) => root + "    ".repeat(n);
+
+  return posts
+    .filter((p) => !p.draft)
+    .slice(0, HOME_WRITING.count)
+    .map((p) => {
+      const href = `${cfg.blog.outDir}/${p.slug}/`;
+      const dateLabel = new Date(p.dateObj).toLocaleDateString("en-GB", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      const dim = p.cover ? dims[p.cover] : null;
+      const lines = [`${root}<a class="home-writing-card" href="${escapeHtml(href)}">`];
+
+      if (dim) {
+        lines.push(`${pad(1)}<picture>`);
+        if (dim.hasWebp) {
+          lines.push(`${pad(2)}<source type="image/webp" srcset="${escapeHtml(dim.webp)}">`);
+        }
+        lines.push(
+          `${pad(2)}<img src="${escapeHtml(p.cover)}" alt="" width="${dim.w}" height="${dim.h}" loading="lazy" decoding="async">`
+        );
+        lines.push(`${pad(1)}</picture>`);
+      }
+
+      lines.push(
+        `${pad(1)}<div class="home-writing-body">`,
+        `${pad(2)}<p class="home-writing-meta">`,
+        `${pad(3)}<time datetime="${escapeHtml(String(p.date).slice(0, 10))}">${escapeHtml(dateLabel)}</time>`,
+        `${pad(3)}<span aria-hidden="true">·</span>`,
+        `${pad(3)}<span>${escapeHtml(String(p.minutes))} min read</span>`,
+        `${pad(2)}</p>`,
+        `${pad(2)}<h3 class="home-writing-title">${escapeHtml(p.title)}</h3>`,
+        `${pad(2)}<p class="home-writing-summary">${escapeHtml(p.summary || "")}</p>`,
+        `${pad(2)}<span class="home-writing-cta">Read post <span aria-hidden="true">→</span></span>`,
+        `${pad(1)}</div>`,
+        `${root}</a>`
+      );
+      return lines.join("\n");
+    })
+    .join("\n");
+}
+
+function emitHomeWriting(posts, dims) {
+  if (!exists(HOME_WRITING.file)) return;
+  const current = readText(HOME_WRITING.file);
+  const start = current.indexOf(HOME_WRITING.start);
+  const end = current.indexOf(HOME_WRITING.end);
+  if (start === -1 || end === -1 || end < start) {
+    warn(HOME_WRITING.file, "home-writing markers missing — blog preview block skipped");
+    return;
+  }
+  const block = homeWritingCards(posts, dims);
+  const next =
+    current.slice(0, start + HOME_WRITING.start.length) +
+    (block ? "\n" + block : "") +
+    "\n                " +
+    current.slice(end);
+  emit(HOME_WRITING.file, next);
+}
+
 // ---- output helpers -------------------------------------------------------
 
 const written = new Map(); // relPath -> contents
@@ -599,6 +681,7 @@ function main() {
   }
 
   emit("404.html", T.notFoundPage());
+  emitHomeWriting(posts, dims);
   writeManifest(posts);
   emit(cfg.blog.feed.file, buildRss(posts));
   emit("atom.xml", buildAtom(posts));
