@@ -1,0 +1,62 @@
+/* Contact: a compact closing strip instead of a full-height stack.
+   The markup still carries Bootstrap spacing utilities (py-5, my-5, mb-5),
+   which are !important — hence the !important + id-specificity overrides here.
+   Tokens come from style.css. */
+
+#contact.py-5 { padding-top: 1.7rem !important; padding-bottom: 1.9rem !important; }
+
+#contact > h2 {
+    margin-bottom: 1.1rem !important;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+}
+
+#contact > div.text-center {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    text-align: center;
+}
+
+#contact .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 0 !important;
+    padding: 14px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+}
+
+#contact .contact-item svg {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 6px;
+}
+
+#contact .contact-item h5 {
+    margin: 0 !important;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+#contact .contact-item p {
+    margin: 0;
+    font-size: .75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    #contact > div.text-center { grid-template-columns: 1fr; }
+    #contact .contact-item {
+        flex-direction: row;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    #contact .contact-item svg { margin-bottom: 0; }
+}

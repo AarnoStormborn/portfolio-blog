@@ -1,0 +1,138 @@
+/* Projects section: a bento catalogue — one featured card, two highlights beside
+   it, then a grid of standard cards with the remainder behind a toggle.
+   Scoped to #projects so it travels with the section and leaves the rest of the
+   page's styles alone. Tokens come from style.css. */
+
+#projects .project-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+#projects .project-bento > * { min-width: 0; }
+
+#projects .project-card,
+#projects .project-feature,
+#projects .project-mini {
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    box-shadow: 0 5px 16px rgba(37, 25, 59, .04);
+}
+
+#projects picture { display: block; overflow: hidden; background: var(--bg-subtle); }
+#projects img { display: block; width: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
+
+/* Featured card */
+#projects .project-feature {
+    display: grid;
+    grid-column: span 8;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    overflow: hidden;
+    border-color: rgba(29, 18, 41, .9);
+    background: #1d1229;
+    color: #fff;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) ease;
+}
+#projects .project-feature:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(37, 25, 59, .18); }
+body[data-theme='dark'] #projects .project-feature { border-color: rgba(255, 255, 255, .12); }
+#projects .project-feature picture { min-height: 296px; }
+#projects .project-feature img { height: 100%; aspect-ratio: 4 / 3; object-position: 50% 45%; }
+#projects .project-feature:hover img { transform: scale(1.03); }
+.project-feature-body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 24px 26px; }
+.project-eyebrow { margin: 0; color: rgba(255, 255, 255, .62); font-size: .64rem; font-weight: 700; letter-spacing: .16em; }
+#projects .project-feature h3 { margin: 0; color: #fff; font-size: 1.45rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; }
+#projects .project-feature p { margin: 0; color: rgba(255, 255, 255, .74); font-size: .84rem; line-height: 1.6; }
+#projects .project-feature .tech-badge { border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .1); color: #fff; }
+#projects .project-feature .btn { border-color: rgba(255, 255, 255, .38); color: #fff; }
+#projects .project-feature .btn:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .6); color: #fff; }
+
+/* Two highlight minis stacked beside the feature */
+#projects .project-stack { display: grid; grid-column: span 4; grid-template-rows: 1fr 1fr; gap: 14px; }
+#projects .project-mini {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform var(--dur) var(--ease), border-color var(--dur) ease, box-shadow var(--dur) ease;
+}
+#projects .project-mini:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-md); color: inherit; text-decoration: none; }
+#projects .project-mini picture { border-radius: 9px; }
+#projects .project-mini img { height: 72px; aspect-ratio: auto; }
+#projects .project-mini:hover img { transform: scale(1.05); }
+.project-mini-body { min-width: 0; }
+#projects .project-mini h4 { margin: 0 0 3px; color: var(--text-dark); font-size: .86rem; font-weight: 700; letter-spacing: -.015em; }
+#projects .project-mini p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--text-muted); font-size: .72rem; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+/* Standard cards */
+#projects .project-card {
+    display: flex;
+    grid-column: span 4;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) ease, border-color var(--dur) ease;
+}
+#projects .project-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+#projects .project-card img { height: auto; aspect-ratio: 16 / 9; }
+#projects .project-card:hover img { transform: scale(1.03); }
+.project-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; padding: 13px 14px 14px; }
+#projects .project-card h4 { margin: 0; color: var(--text-dark); font-size: .95rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
+#projects .project-card p { margin: 0; color: var(--text-muted) !important; font-size: .78rem; line-height: 1.5; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 3px 4px; margin-top: 2px; }
+#projects .project-card .btn { margin-top: auto; padding: 6px 10px; border-radius: 7px; font-size: .72rem; }
+#projects .tech-badge { margin: 2px 3px 2px 0; padding: 3px 8px; font-size: .67rem; }
+
+/* Remaining cards (revealed by the toggle; hidden only once JS collapses them) */
+#projects .project-more { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+#project-bento.is-collapsed .project-more { display: none; }
+.project-bento-foot { display: flex; justify-content: center; margin-top: 18px; }
+.project-toggle {
+    padding: 9px 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: 99px;
+    background: var(--bg-elevated);
+    color: var(--accent-primary);
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--dur) ease, box-shadow var(--dur) ease;
+}
+.project-toggle[hidden] { display: none; }
+.project-toggle:hover { background: var(--accent-soft); box-shadow: var(--shadow-sm); }
+
+@media (max-width: 980px) {
+    #projects .project-feature,
+    #projects .project-stack { grid-column: span 12; }
+    #projects .project-card,
+    #projects .project-more .project-card { grid-column: span 6; }
+    #projects .project-stack { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+    #projects .project-bento { gap: 10px; }
+    #projects .project-feature { grid-template-columns: 1fr; }
+    #projects .project-feature picture { min-height: 0; }
+    #projects .project-feature img { aspect-ratio: 16 / 9; }
+    .project-feature-body { gap: 8px; padding: 16px 16px 18px; }
+    #projects .project-feature h3 { font-size: 1.18rem; }
+    #projects .project-feature p { font-size: .78rem; }
+    #projects .project-more { gap: 10px; }
+    #projects .project-stack { grid-template-columns: 1fr; gap: 10px; }
+    #projects .project-mini { grid-template-columns: 72px minmax(0, 1fr); padding: 8px; }
+    #projects .project-mini img { height: 60px; }
+    .project-card-body { padding: 10px 11px 11px; }
+    #projects .project-card h4 { font-size: .88rem; }
+    #projects .project-card p { font-size: .72rem; }
+    #projects .tech-badge { padding: 2px 6px; font-size: .6rem; }
+    #projects .project-card .btn { font-size: .66rem; }
+}
+
+@media (max-width: 430px) {
+    #projects .project-card,
+    #projects .project-more .project-card { grid-column: span 12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #projects .project-card:hover,
+    #projects .project-feature:hover,
+    #projects .project-mini:hover { transform: none; }
+}

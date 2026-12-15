@@ -17,6 +17,8 @@ const ROOT = path.resolve(__dirname, "..");
 
 const CSS = [
   "assets/css/style.css",
+  "assets/css/projects.css",
+  "assets/css/contact.css",
 ];
 
 // Discover HTML rather than listing it, so a newly published post is checked
@@ -131,7 +133,7 @@ for (const file of HTML) {
 }
 
 // Every JS file must at least parse.
-for (const file of ["assets/js/theme.js", "assets/js/blog.js", "assets/js/post-render.js", "scripts/build.js", "scripts/templates.js", "scripts/markdown.js"]) {
+for (const file of ["assets/js/theme.js", "assets/js/blog.js", "assets/js/post-render.js", "assets/js/projects-toggle.js", "scripts/build.js", "scripts/templates.js", "scripts/markdown.js"]) {
   try {
     new vm.Script(fs.readFileSync(path.join(ROOT, file), "utf8"), { filename: file });
     console.log(`  ok   ${file}: parses`);

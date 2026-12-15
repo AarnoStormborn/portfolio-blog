@@ -31,6 +31,22 @@
     "hasWebp": true,
     "animated": false
   },
+  "assets/images/projects/aeroflow.jpg": {
+    "w": 1000,
+    "h": 750,
+    "webp": "assets/images/projects/aeroflow.webp",
+    "bytes": 61522,
+    "hasWebp": true,
+    "animated": false
+  },
+  "assets/images/projects/aiden.jpg": {
+    "w": 1000,
+    "h": 562,
+    "webp": "assets/images/projects/aiden.webp",
+    "bytes": 52052,
+    "hasWebp": true,
+    "animated": false
+  },
   "assets/images/projects/autoencoder.png": {
     "w": 1000,
     "h": 569,
@@ -44,6 +60,14 @@
     "h": 590,
     "webp": "assets/images/projects/cust-support.webp",
     "bytes": 22810,
+    "hasWebp": true,
+    "animated": false
+  },
+  "assets/images/projects/flickfindr.jpg": {
+    "w": 1000,
+    "h": 562,
+    "webp": "assets/images/projects/flickfindr.webp",
+    "bytes": 12750,
     "hasWebp": true,
     "animated": false
   },
@@ -63,11 +87,27 @@
     "hasWebp": true,
     "animated": false
   },
+  "assets/images/projects/my-pi.jpg": {
+    "w": 1000,
+    "h": 562,
+    "webp": "assets/images/projects/my-pi.webp",
+    "bytes": 63386,
+    "hasWebp": true,
+    "animated": false
+  },
   "assets/images/projects/oldguy.png": {
     "w": 802,
     "h": 442,
     "webp": "assets/images/projects/oldguy.webp",
     "bytes": 28608,
+    "hasWebp": true,
+    "animated": false
+  },
+  "assets/images/projects/termkit.jpg": {
+    "w": 1000,
+    "h": 562,
+    "webp": "assets/images/projects/termkit.webp",
+    "bytes": 21588,
     "hasWebp": true,
     "animated": false
   },
