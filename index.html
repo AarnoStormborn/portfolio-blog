@@ -52,6 +52,8 @@
     <link rel="stylesheet" href="assets/css/projects.css">
     <link rel="stylesheet" href="assets/css/contact.css">
     <link rel="stylesheet" href="assets/css/home-blog.css">
+    <link rel="stylesheet" href="assets/css/tech-marquee.css">
+    <link rel="stylesheet" href="assets/css/stats.css">
     <!-- GoatCounter: cookieless analytics. Counter code lives in
          scripts/site.config.js under analytics.code. -->
     <script data-goatcounter="https://aarnostormborn.goatcounter.com/count" async
@@ -209,6 +211,81 @@
                     <div class="text-center">
                         <a href="mailto:harshsingh90220@gmail.com" class="btn btn-primary mt-4">Drop a mail</a>
                     </div>
+                </div>
+            </div>
+            <div id="stats" class="stats-band">
+                <h2 class="visually-hidden">By the numbers</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">4+</span>
+                        <span class="stat-label">Years of experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">GitHub stars</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">12+</span>
+                        <span class="stat-label">Projects delivered</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core tech strip: the list is duplicated at runtime by
+                 assets/js/tech-marquee.js so the CSS marquee can loop seamlessly.
+                 Without JS (or with reduced motion) it renders as a static wrapped row. -->
+            <div class="tech-marquee" aria-label="Core technologies I work with">
+                <div class="tech-marquee-track">
+                    <ul class="tech-marquee-list">
+                        <li><img src="assets/images/tech/python.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Python</span></li>
+                        <li><img src="assets/images/tech/typescript.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>TypeScript</span></li>
+                        <li><img src="assets/images/tech/fastapi.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>FastAPI</span></li>
+                        <li><img src="assets/images/tech/fastify.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Fastify</span></li>
+                        <li><img src="assets/images/tech/react.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>React</span></li>
+                        <li><img src="assets/images/tech/django.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Django</span></li>
+                        <li><img src="assets/images/tech/pytorch.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>PyTorch</span></li>
+                        <li><img src="assets/images/tech/opencv.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>OpenCV</span></li>
+                        <li><img src="assets/images/tech/huggingface.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Hugging Face</span></li>
+                        <li><img src="assets/images/tech/claude.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Claude</span></li>
+                        <li><img src="assets/images/tech/openrouter.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>OpenRouter</span></li>
+                        <li><img src="assets/images/tech/langchain.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>LangChain</span></li>
+                        <li><img src="assets/images/tech/pydantic.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Pydantic AI</span></li>
+                        <li><img src="assets/images/tech/qdrant.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Qdrant</span></li>
+                        <li><img src="assets/images/tech/postgresql.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>PostgreSQL</span></li>
+                        <li><img src="assets/images/tech/redis.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Redis</span></li>
+                        <li><img src="assets/images/tech/airflow.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Apache Airflow</span></li>
+                        <li><img src="assets/images/tech/mlflow.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>MLflow</span></li>
+                        <li><img src="assets/images/tech/polars.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Polars</span></li>
+                        <li><img src="assets/images/tech/docker.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Docker</span></li>
+                        <li><img src="assets/images/tech/aws.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>AWS</span></li>
+                        <li><img src="assets/images/tech/linux.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Linux</span></li>
+                        <li><img src="assets/images/tech/github.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>GitHub</span></li>
+                        <li><img src="assets/images/tech/sentry.svg" alt="" width="22" height="22"
+                                loading="lazy" decoding="async"><span>Sentry</span></li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -893,6 +970,7 @@
     <script src="assets/js/theme.js"></script>
     <script src="assets/js/projects-toggle.js" defer></script>
     <script src="assets/js/projects-rotate.js" defer></script>
+    <script src="assets/js/tech-marquee.js" defer></script>
 </body>
 
 </html>

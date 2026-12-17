@@ -68,7 +68,25 @@ ICONS = {
     # groq was removed from simple-icons and has no devicon; their own favicon is
     # a small vector mark that stays accurate to the brand.
     "groq":        ("direct", ("https://groq.com/favicon.svg",), "color"),
+    # Recent additions: languages, UI, and the data/ML tooling the newer repos use.
+    # devicon's Go file is the cream gopher, which disappears on a white chip;
+    # the wordmark reads at 22px on both themes.
+    "go":          ("simple15", ("go",), "invert"),
+    "fastify":     ("devicon", ("fastify", "fastify-original.svg"), "color"),
+    "react":       ("devicon", ("react", "react-original.svg"), "color"),
+    "tensorflow":  ("devicon", ("tensorflow", "tensorflow-original.svg"), "color"),
+    "airflow":     ("simple", ("apacheairflow",), "invert"),
+    "mlflow":      ("simple", ("mlflow",), "invert"),
+    "polars":      ("simple", ("polars",), "invert"),
+    "claude": ("simple15", ("claude",), "color"),
+    "openrouter": ("simpleLatest", ("openrouter",), "invert"),
+    "langchain": ("simple15", ("langchain",), "invert"),
+    "pydantic": ("simple15", ("pydantic",), "invert"),
+    "sentry": ("simple15", ("sentry",), "invert"),
 }
+
+# simple-icons files carry no colour; these marks are expected in their brand one.
+BRAND_FILL = {"claude": "#D97757"}
 
 
 def url_for(source, parts):
@@ -173,6 +191,8 @@ def main():
             continue
 
         body = normalize(text)
+        if name in BRAND_FILL:
+            body = body.replace("<svg", f'<svg fill="{BRAND_FILL[name]}"', 1)
         mono = is_monochrome(body)
         if mono:
             body = make_deterministic(body)

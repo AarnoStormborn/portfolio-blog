@@ -1,0 +1,85 @@
+/* About section: a quiet strip of the core technologies, scrolling across the
+   section. The markup ships one static, wrapped list; tech-marquee.js clones it
+   and adds .is-scrolling, which is what turns the list into a seamless loop.
+   Tokens come from style.css. */
+
+#about .tech-marquee {
+    position: relative;
+    margin-top: 2.5rem;
+    padding: 20px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Fade the ends into the page instead of cutting items off at the edge. */
+#about .tech-marquee.is-scrolling {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+#about .tech-marquee-track { display: flex; }
+
+#about .tech-marquee-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#about .tech-marquee-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-body);
+    font-size: .82rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+#about .tech-marquee-list img {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    object-fit: contain;
+    margin: 0; /* beats the mobile "#about img" bottom margin */
+}
+
+/* Same rule the old tech row used: dark brand marks (Django's #092E20, the
+   monochrome AI logos) vanish on the dark background, so in dark mode every
+   icon sits on a light chip and renders exactly as it does on white. One rule,
+   no per-icon exceptions. */
+body[data-theme='dark'] #about .tech-marquee-list img {
+    padding: 3px;
+    border-radius: 5px;
+    background-color: #F5F3FA;
+}
+
+#about .tech-marquee.is-scrolling .tech-marquee-track {
+    width: max-content;
+    animation: about-tech-scroll 60s linear infinite;
+}
+
+/* Each list carries its own trailing gap so the two halves are the same width
+   and translating by -50% lands exactly on the start of the clone. */
+#about .tech-marquee.is-scrolling .tech-marquee-list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 38px;
+    padding-right: 38px;
+}
+
+#about .tech-marquee:hover .tech-marquee-track,
+#about .tech-marquee:focus-within .tech-marquee-track { animation-play-state: paused; }
+
+@keyframes about-tech-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #about .tech-marquee-track { animation: none !important; }
+}

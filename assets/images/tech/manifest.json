@@ -132,6 +132,90 @@
       "origin": "direct",
       "themed": "color",
       "bytes": 362
+    },
+    "go": {
+      "file": "assets/images/tech/go.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/go.svg",
+      "origin": "simple15",
+      "themed": "mono",
+      "bytes": 1652
+    },
+    "fastify": {
+      "file": "assets/images/tech/fastify.svg",
+      "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/fastify/fastify-original.svg",
+      "origin": "devicon",
+      "themed": "mono",
+      "bytes": 8601
+    },
+    "react": {
+      "file": "assets/images/tech/react.svg",
+      "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg",
+      "origin": "devicon",
+      "themed": "color",
+      "bytes": 2388
+    },
+    "tensorflow": {
+      "file": "assets/images/tech/tensorflow.svg",
+      "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/tensorflow/tensorflow-original.svg",
+      "origin": "devicon",
+      "themed": "color",
+      "bytes": 245
+    },
+    "airflow": {
+      "file": "assets/images/tech/airflow.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.5.0/icons/apacheairflow.svg",
+      "origin": "simple",
+      "themed": "mono",
+      "bytes": 2269
+    },
+    "mlflow": {
+      "file": "assets/images/tech/mlflow.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.5.0/icons/mlflow.svg",
+      "origin": "simple",
+      "themed": "mono",
+      "bytes": 369
+    },
+    "polars": {
+      "file": "assets/images/tech/polars.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.5.0/icons/polars.svg",
+      "origin": "simple",
+      "themed": "mono",
+      "bytes": 6265
+    },
+    "claude": {
+      "file": "assets/images/tech/claude.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/claude.svg",
+      "origin": "simple15",
+      "themed": "color",
+      "bytes": 1937
+    },
+    "openrouter": {
+      "file": "assets/images/tech/openrouter.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openrouter.svg",
+      "origin": "simpleLatest",
+      "themed": "mono",
+      "bytes": 700
+    },
+    "langchain": {
+      "file": "assets/images/tech/langchain.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/langchain.svg",
+      "origin": "simple15",
+      "themed": "mono",
+      "bytes": 2976
+    },
+    "pydantic": {
+      "file": "assets/images/tech/pydantic.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/pydantic.svg",
+      "origin": "simple15",
+      "themed": "mono",
+      "bytes": 691
+    },
+    "sentry": {
+      "file": "assets/images/tech/sentry.svg",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/sentry.svg",
+      "origin": "simple15",
+      "themed": "mono",
+      "bytes": 702
     }
   }
 }
